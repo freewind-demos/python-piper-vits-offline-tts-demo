@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.wav
+*.mp3
+models/*.onnx
+models/*.onnx.json
