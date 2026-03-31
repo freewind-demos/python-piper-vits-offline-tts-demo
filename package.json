@@ -1,0 +1,18 @@
+{
+  "name": "piper-offline-tts-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "sh scripts/predev.sh",
+    "dev": "pnpm exec concurrently -k -n api,web -c cyan,magenta \"pnpm run dev:api\" \"pnpm run dev:web\"",
+    "dev:api": "cd server && .venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 37191",
+    "dev:web": "vite --host --open",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host --open"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.3"
+  }
+}

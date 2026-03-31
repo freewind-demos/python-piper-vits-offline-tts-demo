@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+
+PYTHON="${ROOT}/.venv/bin/python"
+if [[ ! -x "$PYTHON" ]]; then
+  echo "未找到 server/.venv。请先执行：" >&2
+  echo "  cd server && python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2
+  exit 1
+fi
+
+OUT="${ROOT}/out.wav"
+TEXT="${*:-大家好，这是 Piper 离线语音。Hello from Piper.}"
+
+"$PYTHON" "${ROOT}/synthesize.py" --text "$TEXT" -o "$OUT"
+echo "已生成: $OUT"
+
+if command -v afplay >/dev/null 2>&1; then
+  afplay "$OUT"
+elif command -v paplay >/dev/null 2>&1; then
+  paplay "$OUT"
+elif command -v play >/dev/null 2>&1; then
+  play -q "$OUT"
+else
+  echo "未找到 afplay/paplay/play，请手动打开上面的 wav 文件。"
+fi

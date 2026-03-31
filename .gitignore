@@ -1,7 +1,20 @@
-.venv/
-venv/
-__pycache__/
+node_modules/
+dist/
+
+server/.venv/
+server/venv/
+server/__pycache__/
+server/*.pyc
+
 *.wav
 *.mp3
-models/*.onnx
-models/*.onnx.json
+server/bin/
+
+server/models/*.onnx
+server/models/*.onnx.json
+server/voices_cache/
+
+# g2pW: ignore weights/config/runtime files; keep only readme-style docs
+server/g2pW/*
+!server/g2pW/README*
+!server/g2pW/*.md
